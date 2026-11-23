@@ -6,16 +6,16 @@
   "label_id": "Label_9159949346240706748",
   "backfill_completed_at": "2026-08-05",
   "backfill_window": "2025-09-10 to 2026-08-05 (oldest ~150 of ~241 threads under the label; older history exists in Gmail but was not walked)",
-  "last_run": "2026-11-16",
-  "last_message_date_processed": "2026-11-15T11:31:26Z",
-  "last_run_note": "2026-11-16 weekly run: 3 threads, 4 messages, 4 new. Flag: new vendor Xfinity Mobile ($44.33 one-time, est. $59.99/mo). Xfinity 6337 $113.90 AutoPay completed (prior price change now charged). Xfinity Mobile receipt sent twice (same auth code) - not a duplicate charge.",
+  "last_run": "2026-11-23",
+  "last_message_date_processed": "2026-11-19T21:06:49Z",
+  "last_run_note": "2026-11-23 weekly run: 5 threads, 5 messages, 5 new. No flags. Xfinity 4222 statement $55.00 (unchanged), AutoPay moved to 12/08. Petti Pest Control invoice #376051 $53.00 for 704 Valley View - first Petti amount extracted, using the new download_gmail_attachment tool. Two Petti inspection reports (no charge).",
   "search_query": "label:Receipts newer_than:8d",
   "search_query_note": "Weekly run uses a fixed rolling 8-day window (one day of overlap past the 7-day cadence) rather than a moving cursor, so a slightly-late email never falls in a gap. Overlap is made safe by deduping on Gmail message id against every message_id already present in this file - see RUNBOOK.md.",
   "paused_projects_file": "ledger/paused_projects.json",
   "confirmed_monthly_recurring_total": {
    "amount": 713.92,
-   "as_of": "2026-11-16",
-   "basis": "Sum of the latest charge for every vendor with billing_cycle containing 'monthly' and status 'active': pricelabs 39.2; canva 15.9; breezeway 49.98; xfinity_4222 55.0; xfinity_6337 113.9; potomac_edison_1030 249.11; potomac_edison_704 169.43; anthropic_claude_pro 21.4. Excludes Xfinity Mobile (status new; est. $59.99/mo, first recurring bill not yet seen), QR Code Generator Pro (cycle unconfirmed), Apple Valley Waste (quarterly), Pool Pals/Petti Pest Control/Booking.com (irregular/no amounts)."
+   "as_of": "2026-11-23",
+   "basis": "Sum of the latest charge for every vendor with billing_cycle containing 'monthly' and status 'active': pricelabs 39.2; canva 15.9; breezeway 49.98; xfinity_4222 55.0; xfinity_6337 113.9; potomac_edison_1030 249.11; potomac_edison_704 169.43; anthropic_claude_pro 21.4. Excludes Xfinity Mobile (status new; est. $59.99/mo, first recurring bill not yet seen), QR Code Generator Pro (cycle unconfirmed), Apple Valley Waste (quarterly), Petti Pest Control (cycle 'roughly monthly per property', only one amount known: $53.00 on 2026-11-19), Pool Pals/Booking.com (irregular/no amounts)."
   }
  },
  "vendors": [
@@ -466,9 +466,23 @@
      "type": "payment",
      "message_id": "1a1a65c86ba010ef",
      "note": "AutoPay processed, acct ...4222. No price change."
+    },
+    {
+     "date": "2026-11-17",
+     "amount": 55.0,
+     "type": "statement",
+     "message_id": "1a1e6d8c8a18e49b",
+     "note": "Bill available; AutoPay $55.00 scheduled 2026-12-08 (account 4222). Same $55.00 - no price change. AutoPay date moved from ~3rd/4th to the 8th (see billing_date_change event)."
     }
    ],
-   "events": []
+   "events": [
+    {
+     "date": "2026-11-17",
+     "type": "billing_date_change",
+     "message_id": "1a1e7f96c58b800c",
+     "note": "Xfinity 'billing experience update': bill date 2026-11-15, payment due / AutoPay 2026-12-08. Email doesn't name the account; matched to ...4222 because its bill email the same day shows the same 2026-12-08 AutoPay date. No amount; informational."
+    }
+   ]
   },
   {
    "id": "xfinity_6337",
@@ -1089,6 +1103,27 @@
      "type": "inspection_report",
      "message_id": "1a1cc5a36dcbf5da",
      "note": "Inspection report for service at 1030 Shannondale Rd - informational, no charge. Single send this time."
+    },
+    {
+     "date": "2026-11-18",
+     "amount": null,
+     "type": "inspection_report",
+     "message_id": "1a1ef11bf78b0504",
+     "note": "Inspection report for service at 1030 Shannondale Rd - informational, no charge."
+    },
+    {
+     "date": "2026-11-19",
+     "amount": null,
+     "type": "inspection_report",
+     "message_id": "1a1f4eb51f69348c",
+     "note": "Inspection report for service at 704 Valley View Rd - informational, no charge."
+    },
+    {
+     "date": "2026-11-19",
+     "amount": 53.0,
+     "type": "invoice",
+     "message_id": "1a1f5a306994e5e3",
+     "note": "Invoice #376051 (PDF read via download_gmail_attachment - first Petti amount extracted): 704 Valley View Rd, 'Monthly Pest Control' $50.00 + $3.00 tax = $53.00 due upon receipt, unpaid at invoice time. Tech notes call it the 'quarterly treatment'. No earlier Petti amounts on file, so no price comparison possible."
     }
    ],
    "events": [

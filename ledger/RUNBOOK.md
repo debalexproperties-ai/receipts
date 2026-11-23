@@ -46,9 +46,11 @@ call `get_message` for the full body only when the snippet doesn't show one
 (Canva, Breezeway, and QR Code Generator Pro have shown amounts in the HTML
 body even when the preview snippet was blank).
 
-**Known limitation:** Pool Pals, Petti Pest Control, and Booking.com host
+**PDF invoices:** Pool Pals, Petti Pest Control, and Booking.com host
 invoices carry their dollar amount inside a PDF attachment or an external
-portal - this Gmail MCP toolset has no attachment-download tool, so log the
+portal. As of 2026-11-23 a `download_gmail_attachment` tool is available:
+download the PDF and read it (e.g. `pdftotext -layout`) to get the amount.
+If that fails, or the amount is only in an external portal, log the
 occurrence (date, message id, type) with `amount: null` rather than
 guessing.
 
