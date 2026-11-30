@@ -6,16 +6,16 @@
   "label_id": "Label_9159949346240706748",
   "backfill_completed_at": "2026-08-05",
   "backfill_window": "2025-09-10 to 2026-08-05 (oldest ~150 of ~241 threads under the label; older history exists in Gmail but was not walked)",
-  "last_run": "2026-11-23",
-  "last_message_date_processed": "2026-11-19T21:06:49Z",
-  "last_run_note": "2026-11-23 weekly run: 5 threads, 5 messages, 5 new. No flags. Xfinity 4222 statement $55.00 (unchanged), AutoPay moved to 12/08. Petti Pest Control invoice #376051 $53.00 for 704 Valley View - first Petti amount extracted, using the new download_gmail_attachment tool. Two Petti inspection reports (no charge).",
+  "last_run": "2026-11-30",
+  "last_message_date_processed": "2026-11-29T22:54:17Z",
+  "last_run_note": "2026-11-30 weekly run: 5 threads, 5 messages, all 5 new. 1 flag: Xfinity ...6337 price_change, $113.90 -> $40.80 (-64.2%), AutoPay 12/19 (likely the 11/04 plan change plus prorated credits). Canva $15.90 (unchanged). Apple Valley Waste $254.48 (+1.3%, no flag). Xfinity billing-date-change notice matched to ...6337. One message (1a218a0dbd97a38e, probably the Anthropic Claude Pro renewal) was withheld by the connector and logged as an event with no amount.",
   "search_query": "label:Receipts newer_than:8d",
   "search_query_note": "Weekly run uses a fixed rolling 8-day window (one day of overlap past the 7-day cadence) rather than a moving cursor, so a slightly-late email never falls in a gap. Overlap is made safe by deduping on Gmail message id against every message_id already present in this file - see RUNBOOK.md.",
   "paused_projects_file": "ledger/paused_projects.json",
   "confirmed_monthly_recurring_total": {
-   "amount": 713.92,
-   "as_of": "2026-11-23",
-   "basis": "Sum of the latest charge for every vendor with billing_cycle containing 'monthly' and status 'active': pricelabs 39.2; canva 15.9; breezeway 49.98; xfinity_4222 55.0; xfinity_6337 113.9; potomac_edison_1030 249.11; potomac_edison_704 169.43; anthropic_claude_pro 21.4. Excludes Xfinity Mobile (status new; est. $59.99/mo, first recurring bill not yet seen), QR Code Generator Pro (cycle unconfirmed), Apple Valley Waste (quarterly), Petti Pest Control (cycle 'roughly monthly per property', only one amount known: $53.00 on 2026-11-19), Pool Pals/Booking.com (irregular/no amounts)."
+   "amount": 640.82,
+   "as_of": "2026-11-30",
+   "basis": "Sum of the latest charge for every vendor with billing_cycle containing 'monthly' and status 'active': pricelabs 39.2; canva 15.9; breezeway 49.98; xfinity_4222 55.0; xfinity_6337 40.8; potomac_edison_1030 249.11; potomac_edison_704 169.43; anthropic_claude_pro 21.4. xfinity_6337 is now $40.80, the 11/27 statement, which is probably a prorated transition bill; expect about $80.90 once the new plan settles. Excludes Xfinity Mobile (status new; est. $59.99/mo, first recurring bill not yet seen), QR Code Generator Pro (cycle unconfirmed), Apple Valley Waste (quarterly), Petti Pest Control (cycle 'roughly monthly per property', only one amount known: $53.00 on 2026-11-19), Pool Pals/Booking.com (irregular/no amounts). Anthropic is kept at $21.40 because the 11/27 receipt could not be read."
   }
  },
  "vendors": [
@@ -253,6 +253,13 @@
      "type": "charge_success",
      "message_id": "1a1840426c84a547",
      "note": "Invoice 05048-71665931. Same $15.90 - no price change."
+    },
+    {
+     "date": "2026-11-28",
+     "amount": 15.9,
+     "type": "charge_success",
+     "message_id": "1a223a853c3f27a7",
+     "note": "Invoice 05079-61350397, Canva Pro, paid with Amex ...3011. Same $15.90 - no price change."
     }
    ],
    "events": []
@@ -493,7 +500,7 @@
    "category": "utility",
    "purpose": "Internet/cable service, second property",
    "status": "active",
-   "billing_cycle": "monthly, auto-pay ~15th of the month",
+   "billing_cycle": "monthly, auto-pay ~19th of the month (moved from ~15th as of the 2026-11-26 bill)",
    "first_seen_in_backfill": "2026-02-15",
    "charges": [
     {
@@ -588,6 +595,14 @@
      "type": "charge_success",
      "message_id": "1a1defa0e1641be8",
      "note": "AutoPay processed successfully, account ending 6337, $113.90. Settles the 2026-10-23 statement; confirms the $70.90 -> $113.90 increase already flagged 2026-10-23 is now actually charged. Not a new price change."
+    },
+    {
+     "date": "2026-11-27",
+     "amount": 40.8,
+     "type": "statement",
+     "message_id": "1a21f3725429e1ca",
+     "flag": "price_change",
+     "note": "Bill available; AutoPay $40.80 scheduled 2026-12-19 (account ending 6337). Down from $113.90 (-$73.10, -64.2%). Likely the 2026-11-04 service-order change (Internet 300 at $80/mo, add-ons cancelled) plus prorated credits. If so, the next full bill should be about $80.90. Not yet a confirmed completed charge."
     }
    ],
    "events": [
@@ -596,6 +611,12 @@
      "type": "delayed_confirmation",
      "message_id": "19e3e74bc96e41ff",
      "note": "\"Due to a system issue, we weren't able to send our usual confirmation email\" - almost certainly the same May payment as the 05-15 entry, not a second charge. Watch for this pattern so it isn't miscounted as a duplicate."
+    },
+    {
+     "date": "2026-11-27",
+     "type": "billing_date_change",
+     "message_id": "1a21f71d4b07e631",
+     "note": "Xfinity 'billing experience update': bill date 2026-11-26, payment due / AutoPay 2026-12-19. The email doesn't name the account. Matched to ...6337 because its bill email the same day shows the same 2026-12-19 AutoPay date. AutoPay moves from ~15th to ~19th. No amount; informational."
     }
    ]
   },
@@ -639,6 +660,13 @@
      "type": "invoice",
      "message_id": "1a0aa8b289fa41ae",
      "note": "Invoice #0007157561, account #310718. -$2.80 vs prior invoice (-1.1%) - a small dip after two consecutive increases, treated as normal variability rather than a price_change flag (well under the ~5% moves flagged previously)."
+    },
+    {
+     "date": "2026-11-29",
+     "amount": 254.48,
+     "type": "invoice",
+     "message_id": "1a229842c8616a6b",
+     "note": "Invoice #0007275207, account #310718. +$3.38 vs prior invoice $251.10 (+1.3%) - within normal variability (well under the ~5% moves flagged before), so no price_change flag. Email says that if you're on auto pay, the payment has been submitted; it asks you to confirm it cleared."
     }
    ],
    "events": []
@@ -1376,7 +1404,15 @@
      "note": "Receipt #2885-3983-3003, invoice WKY6GQTJ-0006, period Oct 26-Nov 26 2026. $20.00 + 7% WV tax. Same $21.40 - no price change."
     }
    ],
-   "events": []
+   "events": [
+    {
+     "date": "2026-11-27",
+     "type": "unreadable_receipt",
+     "amount": null,
+     "message_id": "1a218a0dbd97a38e",
+     "note": "Under the Receipts label within this run's window, but the Gmail connector withheld its content because it may be an automated Anthropic account email. It is probably the Claude Pro renewal for the period starting 2026-11-26, which would be expected at $21.40, but that is not verified. It's logged here so dedupe skips it. The amount is not counted as a new charge, so the latest confirmed charge is still $21.40 (2026-10-26)."
+    }
+   ]
   },
   {
    "id": "xfinity_mobile",
