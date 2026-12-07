@@ -6,16 +6,16 @@
   "label_id": "Label_9159949346240706748",
   "backfill_completed_at": "2026-08-05",
   "backfill_window": "2025-09-10 to 2026-08-05 (oldest ~150 of ~241 threads under the label; older history exists in Gmail but was not walked)",
-  "last_run": "2026-11-30",
-  "last_message_date_processed": "2026-11-29T22:54:17Z",
-  "last_run_note": "2026-11-30 weekly run: 5 threads, 5 messages, all 5 new. 1 flag: Xfinity ...6337 price_change, $113.90 -> $40.80 (-64.2%), AutoPay 12/19 (likely the 11/04 plan change plus prorated credits). Canva $15.90 (unchanged). Apple Valley Waste $254.48 (+1.3%, no flag). Xfinity billing-date-change notice matched to ...6337. One message (1a218a0dbd97a38e, probably the Anthropic Claude Pro renewal) was withheld by the connector and logged as an event with no amount.",
+  "last_run": "2026-12-07",
+  "last_message_date_processed": "2026-12-06T09:48:09Z",
+  "last_run_note": "2026-12-07 weekly run: 8 threads, 8 messages. 1 already logged (Apple Valley Waste 1a229842c8616a6b). 1 was out of scope: the self-sent 'STR Summary — November 2026' report (1a243bb15170878b), which is not a vendor charge. 6 were new. PriceLabs $39.20 charged 12/03 (unchanged, plus the notice). Petti $53.00 for 1030 Shannondale (PDF). Booking.com November commissions read from the PDFs: $182.71 (1030) and $255.32 (704). Xfinity order 11/30: upgrade to Gigabit at $110/mo, flagged as an upcoming price change (~$80.90 -> ~$110.90). Confirmed total unchanged at $640.82.",
   "search_query": "label:Receipts newer_than:8d",
   "search_query_note": "Weekly run uses a fixed rolling 8-day window (one day of overlap past the 7-day cadence) rather than a moving cursor, so a slightly-late email never falls in a gap. Overlap is made safe by deduping on Gmail message id against every message_id already present in this file - see RUNBOOK.md.",
   "paused_projects_file": "ledger/paused_projects.json",
   "confirmed_monthly_recurring_total": {
    "amount": 640.82,
-   "as_of": "2026-11-30",
-   "basis": "Sum of the latest charge for every vendor with billing_cycle containing 'monthly' and status 'active': pricelabs 39.2; canva 15.9; breezeway 49.98; xfinity_4222 55.0; xfinity_6337 40.8; potomac_edison_1030 249.11; potomac_edison_704 169.43; anthropic_claude_pro 21.4. xfinity_6337 is now $40.80, the 11/27 statement, which is probably a prorated transition bill; expect about $80.90 once the new plan settles. Excludes Xfinity Mobile (status new; est. $59.99/mo, first recurring bill not yet seen), QR Code Generator Pro (cycle unconfirmed), Apple Valley Waste (quarterly), Petti Pest Control (cycle 'roughly monthly per property', only one amount known: $53.00 on 2026-11-19), Pool Pals/Booking.com (irregular/no amounts). Anthropic is kept at $21.40 because the 11/27 receipt could not be read."
+   "as_of": "2026-12-07",
+   "basis": "Sum of the latest charge for every vendor with billing_cycle containing 'monthly' and status 'active': pricelabs 39.2; canva 15.9; breezeway 49.98; xfinity_4222 55.0; xfinity_6337 40.8; potomac_edison_1030 249.11; potomac_edison_704 169.43; anthropic_claude_pro 21.4. xfinity_6337 is now $40.80, the 11/27 statement, which is probably a prorated transition bill; expect about $80.90 once the new plan settles. Excludes Xfinity Mobile (status new; est. $59.99/mo, first recurring bill not yet seen), QR Code Generator Pro (cycle unconfirmed), Apple Valley Waste (quarterly), Petti Pest Control (cycle 'roughly monthly per property', only one amount known: $53.00 on 2026-11-19), Pool Pals/Booking.com (irregular/no amounts). Anthropic is kept at $21.40 because the 11/27 receipt could not be read. [2026-12-07: unchanged at $640.82. PriceLabs is still $39.20 (charged 12/03). The 11/30 Xfinity order raises the expected ...6337 steady bill to about $110.90 (Gigabit $110 + tax), so the projected run-rate is about $710.92 once that bills. Booking.com commissions ($438.03 for November across both listings) and Petti ($53 per property visit) stay excluded as usage-based or irregular.]"
   }
  },
  "vendors": [
@@ -122,6 +122,21 @@
      "type": "charge_success",
      "message_id": "1a1a358b4a08b8da",
      "note": "Charged $39.20 incl. tax (36.98 pre-tax, as announced). -0.9% vs 39.57, tax jitter; no flag."
+    },
+    {
+     "date": "2026-12-01",
+     "amount": null,
+     "pretax_amount": 36.98,
+     "type": "upcoming_payment_notice",
+     "message_id": "1a233a025417a7ab",
+     "note": "Notice: $36.98 + tax to be charged 2026-12-03 (invoice 2026-INV235098-3035750, period Nov 2-Dec 1). Pre-tax unchanged."
+    },
+    {
+     "date": "2026-12-03",
+     "amount": 39.2,
+     "type": "charge_success",
+     "message_id": "1a23db125b35b698",
+     "note": "Charged $39.20 incl. tax, as announced. Same as 2026-11-03; no flag."
     }
    ],
    "events": [
@@ -603,6 +618,14 @@
      "message_id": "1a21f3725429e1ca",
      "flag": "price_change",
      "note": "Bill available; AutoPay $40.80 scheduled 2026-12-19 (account ending 6337). Down from $113.90 (-$73.10, -64.2%). Likely the 2026-11-04 service-order change (Internet 300 at $80/mo, add-ons cancelled) plus prorated credits. If so, the next full bill should be about $80.90. Not yet a confirmed completed charge."
+    },
+    {
+     "date": "2026-11-30",
+     "amount": null,
+     "type": "order_confirmation",
+     "message_id": "1a22d0c91b5dc69b",
+     "flag": "price_change",
+     "note": "Updated service order confirmed: Internet upgraded to Gigabit (1000/35 Mbps) at $110.00/mo + ~$0.90 est. tax (~$110.90/mo); Unlimited Data $0; gateway/Connect More add-ons cancelled; includes Peacock Premium for 24 months. Replaces the 2026-11-04 order (Internet 300 at $80/mo), so the expected steady bill rises from ~$80.90 to ~$110.90 (+$30/mo, +37.5%). The account number isn't shown in the email, so attribution to ...6337 follows the 11/04 order and is unconfirmed. Not a charge yet; confirmed total stays on the last statement until a bill at the new rate arrives."
     }
    ],
    "events": [
@@ -1152,6 +1175,13 @@
      "type": "invoice",
      "message_id": "1a1f5a306994e5e3",
      "note": "Invoice #376051 (PDF read via download_gmail_attachment - first Petti amount extracted): 704 Valley View Rd, 'Monthly Pest Control' $50.00 + $3.00 tax = $53.00 due upon receipt, unpaid at invoice time. Tech notes call it the 'quarterly treatment'. No earlier Petti amounts on file, so no price comparison possible."
+    },
+    {
+     "date": "2026-12-04",
+     "amount": 53.0,
+     "type": "invoice",
+     "message_id": "1a2416ffc53dc3ef",
+     "note": "Combined 'Service Inspection Report/Invoice' PDF, order #386990, 1030 Shannondale Rd: Monthly Pest Control $50.00 + $3.00 tax = $53.00, payment on file. First Shannondale amount on record; same $53.00 as 704 Valley View on 2026-11-19. Different property, so not a duplicate charge. No price change."
     }
    ],
    "events": [
@@ -1271,6 +1301,20 @@
      "type": "invoice",
      "message_id": "1a1af7bae6bfa3ee",
      "note": "Iconic Chalet with Sauna, Hot Tub, Fire Pit, Plunge, invoice #1668356650 - amount only in Extranet/PDF."
+    },
+    {
+     "date": "2026-12-06",
+     "amount": 182.71,
+     "type": "invoice",
+     "message_id": "1a24ac0f87d9a0dc",
+     "note": "Iconic Chalet (1030 Shannondale), invoice #1670153158, period 11/1-11/30/26: room sales $1,015.08, commission $182.71 (18.0%). Auto-debited from account ...0169 by 12/19/26. First Booking.com amount read from PDF."
+    },
+    {
+     "date": "2026-12-06",
+     "amount": 255.32,
+     "type": "invoice",
+     "message_id": "1a24aa1a291033c6",
+     "note": "Stone Cabin on Valley View (704), invoice #1670139199, period 11/1-11/30/26: room sales $1,418.48, commission $255.32 (18.0%). Auto-debited from account ...0169 by 12/19/26."
     }
    ],
    "events": [
@@ -1278,6 +1322,11 @@
      "date": "recurring",
      "type": "scope_note",
      "note": "This label also catches Booking.com \"booking confirmed\" emails for stays where Deb is the GUEST (e.g. Alenor City Hotel in Naxos, Air Residence in Manila). Those are personal travel, not vendor expenses, and are intentionally excluded from this ledger's charge tracking."
+    },
+    {
+     "date": "2026-12-06",
+     "type": "cadence_note",
+     "note": "The invoices look like monthly invoices per property, covering the prior calendar month and debited about 14 days later. Kept as irregular because the amount scales with bookings."
     }
    ]
   },
