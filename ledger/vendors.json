@@ -6,16 +6,16 @@
   "label_id": "Label_9159949346240706748",
   "backfill_completed_at": "2026-08-05",
   "backfill_window": "2025-09-10 to 2026-08-05 (oldest ~150 of ~241 threads under the label; older history exists in Gmail but was not walked)",
-  "last_run": "2026-12-07",
-  "last_message_date_processed": "2026-12-06T09:48:09Z",
-  "last_run_note": "2026-12-07 weekly run: 8 threads, 8 messages. 1 already logged (Apple Valley Waste 1a229842c8616a6b). 1 was out of scope: the self-sent 'STR Summary — November 2026' report (1a243bb15170878b), which is not a vendor charge. 6 were new. PriceLabs $39.20 charged 12/03 (unchanged, plus the notice). Petti $53.00 for 1030 Shannondale (PDF). Booking.com November commissions read from the PDFs: $182.71 (1030) and $255.32 (704). Xfinity order 11/30: upgrade to Gigabit at $110/mo, flagged as an upcoming price change (~$80.90 -> ~$110.90). Confirmed total unchanged at $640.82.",
+  "last_run": "2026-12-14",
+  "last_message_date_processed": "2026-12-09T19:31:40Z",
+  "last_run_note": "2026-12-14 weekly run: 4 threads, 5 messages, all new (none already in ledger). Breezeway $49.98 (12/07, unchanged). Xfinity ...4222 AutoPay $55.00 (12/09, unchanged). Xfinity Mobile first recurring bill $53.01 (acct ...2918, AutoPay 12/29) - promoted to active. Potomac Edison statements 12/08: 704 $382.58 (+125.8%), 1030 $421.75 (+69.3%) - usage-based, flagged usage_spike. Confirmed total $640.82 -> $1079.62.",
   "search_query": "label:Receipts newer_than:8d",
   "search_query_note": "Weekly run uses a fixed rolling 8-day window (one day of overlap past the 7-day cadence) rather than a moving cursor, so a slightly-late email never falls in a gap. Overlap is made safe by deduping on Gmail message id against every message_id already present in this file - see RUNBOOK.md.",
   "paused_projects_file": "ledger/paused_projects.json",
   "confirmed_monthly_recurring_total": {
-   "amount": 640.82,
-   "as_of": "2026-12-07",
-   "basis": "Sum of the latest charge for every vendor with billing_cycle containing 'monthly' and status 'active': pricelabs 39.2; canva 15.9; breezeway 49.98; xfinity_4222 55.0; xfinity_6337 40.8; potomac_edison_1030 249.11; potomac_edison_704 169.43; anthropic_claude_pro 21.4. xfinity_6337 is now $40.80, the 11/27 statement, which is probably a prorated transition bill; expect about $80.90 once the new plan settles. Excludes Xfinity Mobile (status new; est. $59.99/mo, first recurring bill not yet seen), QR Code Generator Pro (cycle unconfirmed), Apple Valley Waste (quarterly), Petti Pest Control (cycle 'roughly monthly per property', only one amount known: $53.00 on 2026-11-19), Pool Pals/Booking.com (irregular/no amounts). Anthropic is kept at $21.40 because the 11/27 receipt could not be read. [2026-12-07: unchanged at $640.82. PriceLabs is still $39.20 (charged 12/03). The 11/30 Xfinity order raises the expected ...6337 steady bill to about $110.90 (Gigabit $110 + tax), so the projected run-rate is about $710.92 once that bills. Booking.com commissions ($438.03 for November across both listings) and Petti ($53 per property visit) stay excluded as usage-based or irregular.]"
+   "amount": 1079.62,
+   "as_of": "2026-12-14",
+   "basis": "Sum of the latest charge for every vendor with billing_cycle containing 'monthly' and status 'active': pricelabs 39.2; canva 15.9; breezeway 49.98; xfinity_4222 55.0; xfinity_6337 40.8; potomac_edison_1030 421.75; potomac_edison_704 382.58; anthropic_claude_pro 21.4; xfinity_mobile 53.01. [2026-12-14: up from $640.82. Potomac Edison 704 $169.43 -> $382.58 and 1030 $249.11 -> $421.75 (usage-based winter bills, +$385.79 combined); Xfinity Mobile promoted to active with its first recurring bill $53.01. xfinity_6337 still at the $40.80 prorated bill; the Gigabit plan should bill ~$110.90, which would add ~$70.10. Excludes QR Code Generator Pro (cycle unconfirmed), Apple Valley Waste (quarterly), Petti Pest Control ($53/visit/property), Pool Pals and Booking.com (irregular/usage-based). Anthropic kept at $21.40 (11/27 receipt unreadable).]"
   }
  },
  "vendors": [
@@ -388,6 +388,13 @@
      "type": "charge_success",
      "message_id": "1a1ad5051a83e7ff",
      "note": "Receipt #2526-2111, period Oct 1-31 2026, qty 2 x $24.99. No price change."
+    },
+    {
+     "date": "2026-12-07",
+     "amount": 49.98,
+     "type": "charge_success",
+     "message_id": "1a252380165bb0f7",
+     "note": "Receipt #2510-5181, invoice OXLRT0016550-0025, period Nov 1-30 2026, qty 2 x $24.99, paid with card ending 2918. Same $49.98 - no price change."
     }
    ],
    "events": [
@@ -495,6 +502,13 @@
      "type": "statement",
      "message_id": "1a1e6d8c8a18e49b",
      "note": "Bill available; AutoPay $55.00 scheduled 2026-12-08 (account 4222). Same $55.00 - no price change. AutoPay date moved from ~3rd/4th to the 8th (see billing_date_change event)."
+    },
+    {
+     "date": "2026-12-09",
+     "amount": 55.0,
+     "type": "payment",
+     "message_id": "1a25a90439ca26c1",
+     "note": "AutoPay processed, acct ...4222 (scheduled 12/08). Same $55.00 - no price change."
     }
    ],
    "events": [
@@ -1370,6 +1384,14 @@
      "type": "statement",
      "message_id": "1a1ad2d3d6f2512d",
      "note": "Statement 11/04/2026, acct ...6615, AutoPay due 2026-11-30. $249.11 vs $179.70 (+38.6%) - usage-based, noted as watch item, not a rate flag."
+    },
+    {
+     "date": "2026-12-09",
+     "amount": 421.75,
+     "type": "statement",
+     "message_id": "1a25c4a50e2ee5c5",
+     "flag": "usage_spike",
+     "note": "Statement 12/08/2026, acct ...6615, AutoPay due 2026-12-30. $421.75 vs $249.11 (+$172.64, +69.3%). Usage-based, so not a rate price_change, but the largest bill on record for this account - surfaced as a watch flag."
     }
    ],
    "events": []
@@ -1414,6 +1436,14 @@
      "type": "statement",
      "message_id": "1a1ad2d3ce811e05",
      "note": "Statement 11/04/2026, acct ...8822, AutoPay due 2026-11-30. $169.43 vs $152.76 (+10.9%) - usage-based."
+    },
+    {
+     "date": "2026-12-09",
+     "amount": 382.58,
+     "type": "statement",
+     "message_id": "1a25c4a4e0676881",
+     "flag": "usage_spike",
+     "note": "Statement 12/08/2026, acct ...8822, AutoPay due 2026-12-30. $382.58 vs $169.43 (+$213.15, +125.8%). Usage-based, so not a rate price_change, but the largest bill on record for this account - surfaced as a watch flag (winter heating / occupancy?)."
     }
    ],
    "events": []
@@ -1471,8 +1501,8 @@
    ],
    "category": "telecom_mobile",
    "purpose": "Mobile service line(s) with device payment plan; 'Line 2' is an Apple iPad (A16) 128GB on a 36-month device plan. Billing address 704 Valley View Rd, Harpers Ferry. Bought in store (Xfinity Store #2131, Alexandria VA).",
-   "status": "new",
-   "billing_cycle": "monthly (estimated $59.99/mo per receipt, incl. $8.33/mo iPad device plan x36); first bill not yet seen",
+   "status": "active",
+   "billing_cycle": "monthly, AutoPay ~29th (account ending 2918); first recurring bill $53.01 (est. $59.99/mo at purchase)",
    "first_seen_in_backfill": "2026-11-11",
    "charges": [
     {
@@ -1482,6 +1512,13 @@
      "message_id": "1a1cb6116e4ff5c6",
      "flag": "new_vendor",
      "note": "Order #3726482302011506371, auth code CgwS3wooTZ5ew666rcmkX. Charged to VISA on file today: $44.33 = $8.33 first iPad installment + $36.00 state/local sales tax ($20.00 tablet fee deferred to next bill). Estimated ongoing monthly bill $59.99/mo. Likely follows from the 2026-11-04 Xfinity order confirmation / Mobile shipment (logged under xfinity_6337). One-time charge; not added to confirmed monthly total until a recurring bill is seen."
+    },
+    {
+     "date": "2026-12-09",
+     "amount": 53.01,
+     "type": "statement",
+     "message_id": "1a25c2cf8bdb7c9b",
+     "note": "First recurring Xfinity Mobile bill: AutoPay $53.01 scheduled 2026-12-29, account ending 2918 (new account number, email signed 'Thanks for being with Xfinity Mobile'). Below the $59.99/mo estimate from the 11/11 receipt; the $20.00 deferred tablet fee may not be on this bill, or the first bill is prorated. Status promoted to 'active' and added to the confirmed monthly total."
     }
    ],
    "events": [
