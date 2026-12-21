@@ -6,16 +6,16 @@
   "label_id": "Label_9159949346240706748",
   "backfill_completed_at": "2026-08-05",
   "backfill_window": "2025-09-10 to 2026-08-05 (oldest ~150 of ~241 threads under the label; older history exists in Gmail but was not walked)",
-  "last_run": "2026-12-14",
-  "last_message_date_processed": "2026-12-09T19:31:40Z",
-  "last_run_note": "2026-12-14 weekly run: 4 threads, 5 messages, all new (none already in ledger). Breezeway $49.98 (12/07, unchanged). Xfinity ...4222 AutoPay $55.00 (12/09, unchanged). Xfinity Mobile first recurring bill $53.01 (acct ...2918, AutoPay 12/29) - promoted to active. Potomac Edison statements 12/08: 704 $382.58 (+125.8%), 1030 $421.75 (+69.3%) - usage-based, flagged usage_spike. Confirmed total $640.82 -> $1079.62.",
+  "last_run": "2026-12-21",
+  "last_message_date_processed": "2026-12-18T18:50:26Z",
+  "last_run_note": "2026-12-21 weekly run: 3 threads, 3 messages, all new (none already in ledger). Xfinity ...4222 statement $48.85 (AutoPay 2027-01-08), down from $55.00 (-11.2%) - flagged price_change. Petti Pest Control invoice #386544, 704 Valley View, $53.00 (unchanged) + inspection report (no charge). Confirmed total $1079.62 -> $1073.47.",
   "search_query": "label:Receipts newer_than:8d",
   "search_query_note": "Weekly run uses a fixed rolling 8-day window (one day of overlap past the 7-day cadence) rather than a moving cursor, so a slightly-late email never falls in a gap. Overlap is made safe by deduping on Gmail message id against every message_id already present in this file - see RUNBOOK.md.",
   "paused_projects_file": "ledger/paused_projects.json",
   "confirmed_monthly_recurring_total": {
-   "amount": 1079.62,
-   "as_of": "2026-12-14",
-   "basis": "Sum of the latest charge for every vendor with billing_cycle containing 'monthly' and status 'active': pricelabs 39.2; canva 15.9; breezeway 49.98; xfinity_4222 55.0; xfinity_6337 40.8; potomac_edison_1030 421.75; potomac_edison_704 382.58; anthropic_claude_pro 21.4; xfinity_mobile 53.01. [2026-12-14: up from $640.82. Potomac Edison 704 $169.43 -> $382.58 and 1030 $249.11 -> $421.75 (usage-based winter bills, +$385.79 combined); Xfinity Mobile promoted to active with its first recurring bill $53.01. xfinity_6337 still at the $40.80 prorated bill; the Gigabit plan should bill ~$110.90, which would add ~$70.10. Excludes QR Code Generator Pro (cycle unconfirmed), Apple Valley Waste (quarterly), Petti Pest Control ($53/visit/property), Pool Pals and Booking.com (irregular/usage-based). Anthropic kept at $21.40 (11/27 receipt unreadable).]"
+   "amount": 1073.47,
+   "as_of": "2026-12-21",
+   "basis": "Sum of the latest charge for every vendor with billing_cycle containing 'monthly' and status 'active': pricelabs 39.2; canva 15.9; breezeway 49.98; xfinity_4222 48.85; xfinity_6337 40.8; potomac_edison_1030 421.75; potomac_edison_704 382.58; anthropic_claude_pro 21.4; xfinity_mobile 53.01. [2026-12-21: down from $1079.62 because Xfinity ...4222 dropped $55.00 -> $48.85 (-$6.15). xfinity_6337 still at the $40.80 prorated bill; Gigabit plan should bill ~$110.90 (+~$70.10). Excludes QR Code Generator Pro (cycle unconfirmed), Apple Valley Waste (quarterly), Petti Pest Control ($53/visit/property), Pool Pals and Booking.com (irregular/usage-based). Anthropic kept at $21.40 (11/27 receipt unreadable; no December receipt seen).]"
   }
  },
  "vendors": [
@@ -509,6 +509,14 @@
      "type": "payment",
      "message_id": "1a25a90439ca26c1",
      "note": "AutoPay processed, acct ...4222 (scheduled 12/08). Same $55.00 - no price change."
+    },
+    {
+     "date": "2026-12-17",
+     "amount": 48.85,
+     "type": "statement",
+     "message_id": "1a285bd9e57f8866",
+     "flag": "price_change",
+     "note": "Bill available; AutoPay $48.85 scheduled 2027-01-08 (account ending 4222). Down from $55.00 (-$6.15, -11.2%) - first change on this account since tracking began. Email body not readable (snippet only), so the cause (promo/credit/plan change) is unknown. Not yet a confirmed completed charge."
     }
    ],
    "events": [
@@ -1196,6 +1204,20 @@
      "type": "invoice",
      "message_id": "1a2416ffc53dc3ef",
      "note": "Combined 'Service Inspection Report/Invoice' PDF, order #386990, 1030 Shannondale Rd: Monthly Pest Control $50.00 + $3.00 tax = $53.00, payment on file. First Shannondale amount on record; same $53.00 as 704 Valley View on 2026-11-19. Different property, so not a duplicate charge. No price change."
+    },
+    {
+     "date": "2026-12-18",
+     "amount": null,
+     "type": "inspection_report",
+     "message_id": "1a28a5393a22f56e",
+     "note": "Inspection report for service at 704 Valley View Rd - informational, no charge. Single send."
+    },
+    {
+     "date": "2026-12-18",
+     "amount": 53.0,
+     "type": "invoice",
+     "message_id": "1a28a7ea08bbd1b2",
+     "note": "Invoice #386544 (PDF read): 704 Valley View Rd, Monthly Pest Control $50.00 + $3.00 tax = $53.00, AMT PAID $0.00, due upon receipt. Same as the 2026-11-19 invoice #376051 for this property, ~1 month later - normal cycle, no price change, not a duplicate. Tech note: cleaners on site, interior not treated; exterior foundation only."
     }
    ],
    "events": [
